@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshveer Singh Rathore - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Styling */
+        nav {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        nav:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #dbeafe 0%, #e5e7eb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-section>div {
+            z-index: 1;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            /* background: linear-gradient(90deg, #1e40af, #3b82f6); */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            color: #4b5563;
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        .hero-section a {
+            background: #2563eb;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-section a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .text-5xl.font-bold.mb-4 img {
+            width: 500px;
+            top: 0;
+            left: 0;
+
+        }
+
+        /* Section Animations */
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        section:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        section:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        section:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        section:nth-child(6) {
+            animation-delay: 1s;
+        }
+
+        /* Portfolio Section */
+        .portfolio-img {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            position: relative;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+            opacity: 0.7;
+        }
+
+        .portfolio-item::after {
+            content: 'View Project';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .portfolio-item:hover::after {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            transition: background 0.3s ease;
+        }
+
+        /* Contact Section */
+        .contact-section a {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .contact-section a:hover {
+            color: #1e40af;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            .portfolio-item::after {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-900">Harshveer Singh Rathore </h1>
+                <div class="space-x-4">
+                    <a href="#about" class="text-gray-700 hover:text-blue-600">About</a>
+                    <a href="#skills" class="text-gray-700 hover:text-blue-600">Skills</a>
+                    <a href="#experience" class="text-gray-700 hover:text-blue-600">Experience</a>
+                    <a href="#portfolio" class="text-gray-700 hover:text-blue-600">Portfolio</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section min-h-screen flex items-center justify-center">
+        <div class="text-center">
+            <h1 class="text-5xl font-bold mb-4 relative z-10">
+                Harshveer Singh Rathore
+            </h1>
+            <img src="WhatsApp Image 2025-08-14 at 19.13.56_9f2cca9c.jpg" alt="Harshveer Singh Rathore"
+                class="absolute inset-0 w-full h-full object-cover opacity-20 z-0 pointer-events-none"
+                src="WhatsApp Image 2025-08-14 at 19.13.56_9f2cca9c.jpg" alt=""></h1>
+            <h2 class="text-2xl text-gray-600 mb-6">Graphic Designer</h2>
+            <p class="text-lg max-w-2xl mx-auto">Creative and versatile graphic designer with a passion for crafting
+                compelling visual stories.</p>
+            <a href="https://drive.google.com/file/d/1oT32vwg1r1s7_mXJ69cwm7a6rszIM5yn/view?usp=sharing" target="_blank"
+                class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">View CV</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">About Me</h2>
+            <p class="text-lg max-w-3xl mx-auto text-gray-700">Creative and versatile graphic designer with a passion
+                for crafting compelling visual stories. Proficient in Adobe Creative Suite, with over 100 successful
+                freelance projects. Strong foundation in branding, typography, and modern design principles. Adept at
+                transforming client ideas into polished, impactful designs that meet and exceed expectations.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">Skills</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Design Skills</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Graphic Design</li>
+                        <li>Branding</li>
+                        <li>Logo Design</li>
+                        <li>UI/UX Design</li>
+                        <li>Social Media Graphics</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Software</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Adobe Photoshop</li>
+                        <li>Adobe Illustrator</li>
+                        <li>Adobe InDesign</li>
+                        <li>Canva</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Soft Skills</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Creativity</li>
+                        <li>Time Management</li>
+                        <li>Communication</li>
+                        <li>Adaptability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">Experience</h2>
+            <div class="max-w-3xl mx-auto">
+                <h3 class="text-xl font-semibold">Freelance Graphic Designer (2021 - Present)</h3>
+                <ul class="list-disc pl-5 text-gray-700 mt-2">
+                    <li>Designed over 100+ unique graphic elements including logos, brand collateral, and social media
+                        content.</li>
+                    <li>Collaborated with clients from various industries including NGO, education, fashion, and small
+                        businesses.</li>
+                    <li>Delivered creative solutions, meeting tight deadlines and maintaining a high client satisfaction
+                        rate.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">Portfolio</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="jewel stone.jpg" alt="Bold logo design for a fashion brand"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Bold logo design with vibrant colors for a fashion brand.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="book.jpg" alt="Minimalist social media graphic for an educational platform"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Minimalist social media graphic for an educational platform.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="1.jpg" alt="Creative branding collateral for a small business"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Creative branding collateral for a small business.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="2.jpg" alt="Dynamic poster design for an NGO campaign"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Dynamic poster design for an NGO campaign.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="3.jpg" alt="Modern UI/UX design for a mobile app interface"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Modern UI/UX design for a mobile app interface.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="4.jpg" alt="Eye-catching social media ad for a fashion retailer"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Eye-catching social media ad for a fashion retailer.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="katana.jpg" alt="Sleek logo design for a tech startup"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Sleek logo design for a tech startup.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="coco.jpg" alt="Vibrant infographic for an educational campaign"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Vibrant infographic for an educational campaign.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="5.jpg" alt="Bold typography-focused poster for an event"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Bold typography-focused poster for an event.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="6.jpg" alt="Elegant branding for a luxury brand"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Elegant branding for a luxury brand.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="7.jpg" alt="Creative social media post for a lifestyle brand"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Creative social media post for a lifestyle brand.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="osco.jpg" alt="Minimalist logo design for a small business"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Minimalist logo design for a small business.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="spider.jpg" alt="Dynamic banner design for a digital campaign"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Dynamic banner design for a digital campaign.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="tbsm.jpg" alt="Creative illustration for a marketing campaign"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Creative illustration for a marketing campaign.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item bg-white shadow-lg rounded-lg overflow-hidden">
+                    <img src="8.jpg" alt="Modern website mockup for a startup"
+                        class="w-full h-64 object-cover portfolio-img">
+                    <div class="p-4">
+                        <p class="text-gray-700">Modern website mockup for a startup.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-8">Contact Me</h2>
+            <p class="text-lg text-gray-700 mb-4">Phone: +91 8619448409</p>
+            <p class="text-lg text-gray-700 mb-4">Email: <a href="mailto:harshveerofficial12@gmail.com"
+                    class="text-blue-600 hover:underline">harshveerofficial12@gmail.com</a></p>
+            <p class="text-lg text-gray-700 mb-4">Instagram:
+                <a href="https://www.instagram.com/harshveersingh_rathore/" target="_blank"
+                    class="text-blue-600 hover:underline">@harshveersingh_rathore</a>
+            </p>
+            <a href="https://drive.google.com/file/d/1oT32vwg1r1s7_mXJ69cwm7a6rszIM5yn/view?usp=sharing" target="_blank"
+                class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 mt-4">Download CV</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Harshveer Singh Rathore. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+++
+
+</html>
